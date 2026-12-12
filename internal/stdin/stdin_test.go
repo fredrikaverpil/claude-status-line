@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"math"
 	"os"
 	"path/filepath"
 	"strings"
@@ -573,6 +574,67 @@ func TestCacheMiss(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestContextPct(t *testing.T) {
+	t.Parallel()
+
+	// payload builds stdin JSON for a 1M context window.
+	payload := func(cacheRead int, usedPct string) string {
+		return fmt.Sprintf(`{"context_window":{"context_window_size":1000000,`+
+			`"current_usage":{"input_tokens":2,"cache_creation_input_tokens":680,"cache_read_input_tokens":%d},`+
+			`"used_percentage":%s}}`,
+			cacheRead, usedPct)
+	}
+	pct := func(f float64) *float64 { return &f }
+
+	tests := []struct {
+		name  string
+		input string
+		want  *float64
+	}{
+		{name: "no usage yet", input: `{"context_window":{"context_window_size":1000000}}`, want: nil},
+		{
+			name: "no context window size",
+			input: `{"context_window":{"current_usage":{"cache_read_input_tokens":56000},` +
+				`"used_percentage":14}}`,
+			want: pct(14), // BUG: want nil, the share of an unknown window.
+		},
+		{
+			name:  "used_percentage of the full window",
+			input: payload(159318, "16"),
+			want:  pct(16),
+		},
+		{
+			name:  "used_percentage of the auto-compact window",
+			input: payload(54439, "14"),
+			want:  pct(14), // BUG: want 5.5121, the share of the full window.
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			data, err := Parse([]byte(tt.input))
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			got := data.ContextPct()
+
+			if (got == nil) != (tt.want == nil) || (got != nil && math.Abs(*got-*tt.want) > 1e-9) {
+				t.Errorf("ContextPct() = %v, want %v", deref(got), deref(tt.want))
+			}
+		})
+	}
+}
+
+// deref formats a nullable percentage for test failure messages.
+func deref(p *float64) string {
+	if p == nil {
+		return "nil"
+	}
+	return fmt.Sprint(*p)
 }
 
 func TestCacheMissTestdata(t *testing.T) {

@@ -65,6 +65,11 @@ func Parse(input []byte) (Data, error) {
 	return data, nil
 }
 
+// ContextPct returns the share of the context window in use, in percent, or nil when unknown.
+func (d Data) ContextPct() *float64 {
+	return d.ContextWindow.UsedPercentage
+}
+
 // CacheMiss reports whether the latest request was a prompt cache miss, and logs its causes.
 func (d Data) CacheMiss() bool {
 	pc, cu := d.PromptCache, d.ContextWindow.CurrentUsage

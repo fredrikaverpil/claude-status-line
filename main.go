@@ -153,7 +153,7 @@ func run(cfg config) error {
 	output := render.Build(render.Params{
 		LoginType:          loginType,
 		Model:              model,
-		ContextUsedPct:     data.ContextWindow.UsedPercentage,
+		ContextUsedPct:     data.ContextPct(),
 		ContextWindowSize:  data.ContextWindow.ContextWindowSize,
 		CompactWindow:      os.Getenv("CLAUDE_CODE_AUTO_COMPACT_WINDOW"),
 		CompactPctOverride: os.Getenv("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"),
