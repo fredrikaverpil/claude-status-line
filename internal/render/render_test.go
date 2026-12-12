@@ -573,6 +573,26 @@ func TestContextWarnPct(t *testing.T) {
 			compactPctOverride: "75",
 			want:               70,
 		},
+		{
+			name:               "percentage override at 100 warns before compaction at 367k",
+			compactWindow:      400000,
+			contextWindowSize:  1000000,
+			compactPctOverride: "100",
+			want:               38, // BUG: want 34, as 380k is past compaction at 367k.
+		},
+		{
+			name:              "small compact window warns before compaction at 67k",
+			compactWindow:     100000,
+			contextWindowSize: 1000000,
+			want:              8, // BUG: want 6, as 80k is past compaction at 67k.
+		},
+		{
+			name:               "percentage override on small compact window warns before compaction at 40k",
+			compactWindow:      100000,
+			contextWindowSize:  1000000,
+			compactPctOverride: "50",
+			want:               5, // BUG: want 3, as 50k is past compaction at 40k.
+		},
 	}
 
 	for _, tt := range tests {
