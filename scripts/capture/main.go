@@ -242,6 +242,7 @@ func sanitizePayload(m map[string]any) {
 	// Identity.
 	setNestedString(m, "sanitized-session-id", "session_id")
 	setNestedString(m, "sanitized-session-name", "session_name")
+	setNestedString(m, "sanitized-prompt-id", "prompt_id")
 
 	// Paths.
 	setNestedString(m, "/sanitized/transcript.jsonl", "transcript_path")

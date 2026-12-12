@@ -53,7 +53,7 @@
     "ttl": "1h",
     "warm": true
   },
-  "prompt_id": "35390731-d6ba-45a0-a847-56c076f43327",
+  "prompt_id": "sanitized-prompt-id",
   "scratchpad_dir": "/sanitized/scratchpad",
   "session_id": "sanitized-session-id",
   "thinking": {

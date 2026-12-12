@@ -53,7 +53,7 @@
     "ttl": "5m",
     "warm": true
   },
-  "prompt_id": "d17f083b-6fb5-4530-8c35-290dc4ee0523",
+  "prompt_id": "sanitized-prompt-id",
   "session_id": "sanitized-session-id",
   "session_name": "sanitized-session-name",
   "thinking": {

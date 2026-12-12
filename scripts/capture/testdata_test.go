@@ -57,15 +57,7 @@ func TestTestdataLeaks(t *testing.T) {
 		got = append(got, leaks(filepath.ToSlash(rel), "", v)...)
 	}
 
-	// BUG: want no leaks; prompt_id is not sanitized.
-	want := []string{
-		"internal/stdin/testdata/stdin_api_sonnet.json:.prompt_id",
-		"internal/stdin/testdata/stdin_enterprise_opus.json:.prompt_id",
-		"internal/stdin/testdata/stdin_enterprise_sonnet.json:.prompt_id",
-		"internal/stdin/testdata/stdin_pro_opus.json:.prompt_id",
-		"internal/stdin/testdata/stdin_pro_sonnet.json:.prompt_id",
-		"internal/stdin/testdata/stdin_vertex_sonnet.json:.prompt_id",
-	}
+	var want []string
 	if !slices.Equal(got, want) {
 		t.Errorf("testdata leaks:\ngot:  %q\nwant: %q", got, want)
 	}
