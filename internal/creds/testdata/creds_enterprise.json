@@ -1,19 +1,23 @@
 {
   "claudeAiOauth": {
     "accessToken": "sanitized",
+    "accountUuid": "sanitized",
     "expiresAt": 0,
+    "organizationUuid": "sanitized",
     "rateLimitTier": "default_claude_zero",
     "refreshToken": "sanitized",
-    "refreshTokenExpiresAt": 1792321184747,
+    "refreshTokenExpiresAt": 1798037889225,
     "scopes": [
       "user:file_upload",
       "user:inference",
       "user:mcp_servers",
       "user:plugins",
+      "user:privacy_consents:write",
       "user:profile",
       "user:sessions:claude_code"
     ],
-    "subscriptionType": "enterprise"
+    "subscriptionType": "enterprise",
+    "subscriptionTypeSource": "sign_in"
   },
   "mcpOAuth": {
     "server|sanitized_0": {
@@ -30,6 +34,66 @@
       "redirectUri": "http://localhost:57330/callback",
       "refreshToken": "sanitized",
       "scope": "read write",
+      "serverName": "sanitized",
+      "serverUrl": "https://sanitized.example.com"
+    },
+    "server|sanitized_1": {
+      "accessToken": "sanitized",
+      "clientId": "sanitized",
+      "discoveryState": {
+        "authServerMetadataUrl": null,
+        "authorizationServerUrl": "https://sanitized.example.com/oauth",
+        "oauthMetadataFound": true
+      },
+      "expiresAt": 0,
+      "issuer": "https://sanitized.example.com",
+      "redirectUri": "http://localhost:62392/callback",
+      "scope": "openid offline_access",
+      "serverName": "sanitized",
+      "serverUrl": "https://sanitized.example.com"
+    },
+    "server|sanitized_2": {
+      "accessToken": "sanitized",
+      "clientId": "sanitized",
+      "discoveryState": {
+        "authServerMetadataUrl": null,
+        "authorizationServerUrl": "https://sanitized.example.com/oauth",
+        "oauthMetadataFound": true,
+        "resourceMetadataUrl": "https://sanitized.example.com/.well-known"
+      },
+      "expiresAt": 0,
+      "issuer": "https://sanitized.example.com",
+      "redirectUri": "http://localhost:56116/callback",
+      "refreshToken": "sanitized",
+      "serverName": "sanitized",
+      "serverUrl": "https://sanitized.example.com"
+    },
+    "server|sanitized_3": {
+      "accessToken": "sanitized",
+      "clientId": "sanitized",
+      "discoveryState": {
+        "authServerMetadataUrl": null,
+        "authorizationServerUrl": "https://sanitized.example.com/oauth",
+        "oauthMetadataFound": true,
+        "resourceMetadataUrl": "https://sanitized.example.com/.well-known"
+      },
+      "expiresAt": 0,
+      "issuer": "https://sanitized.example.com",
+      "redirectUri": "http://localhost:54031/callback",
+      "refreshToken": "sanitized",
+      "scope": "mcp:read mcp:write",
+      "serverName": "sanitized",
+      "serverUrl": "https://sanitized.example.com"
+    },
+    "server|sanitized_4": {
+      "accessToken": "sanitized",
+      "discoveryState": {
+        "authServerMetadataUrl": null,
+        "authorizationServerUrl": "https://sanitized.example.com/oauth",
+        "oauthMetadataFound": true,
+        "resourceMetadataUrl": "https://sanitized.example.com/.well-known",
+        "tokenlessRejectedAt": 1796979453719
+      },
       "serverName": "sanitized",
       "serverUrl": "https://sanitized.example.com"
     }
