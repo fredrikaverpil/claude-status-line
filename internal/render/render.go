@@ -37,7 +37,7 @@ type Params struct {
 	Model              string
 	ContextUsedPct     *float64 // nil when unavailable
 	ContextWindowSize  int      // context_window.context_window_size from stdin
-	CompactWindow      string   // raw CLAUDE_CODE_AUTO_COMPACT_WINDOW value
+	CompactWindow      int      // auto-compact window in tokens, 0 when unknown
 	CompactPctOverride string   // raw CLAUDE_AUTOCOMPACT_PCT_OVERRIDE value
 	Exceeds200kTokens  bool
 	Usage              *usage.Response
@@ -197,7 +197,7 @@ func Build(p Params) string {
 	return Reset + strings.ReplaceAll(out, " ", "\u00A0")
 }
 
-func contextWarnPct(compactWindow string, contextWindowSize int, compactPctOverride string) int {
+func contextWarnPct(compactWindow, contextWindowSize int, compactPctOverride string) int {
 	pct := int(math.Round(
 		float64(compactWindowPct(compactWindow, contextWindowSize)) *
 			float64(warnPctOfCompactWindow(compactPctOverride)) / 100,
@@ -205,13 +205,12 @@ func contextWarnPct(compactWindow string, contextWindowSize int, compactPctOverr
 	return max(1, pct)
 }
 
-func compactWindowPct(compactWindow string, contextWindowSize int) int {
-	windowTokens, err := strconv.Atoi(compactWindow)
-	if err != nil || windowTokens <= 0 || contextWindowSize <= 0 {
+func compactWindowPct(compactWindow, contextWindowSize int) int {
+	if compactWindow <= 0 || contextWindowSize <= 0 {
 		return 100
 	}
 
-	pct := int(math.Round(float64(windowTokens) / float64(contextWindowSize) * 100))
+	pct := int(math.Round(float64(compactWindow) / float64(contextWindowSize) * 100))
 	if pct < 1 {
 		return 1
 	}

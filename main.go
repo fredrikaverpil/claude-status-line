@@ -155,7 +155,7 @@ func run(cfg config) error {
 		Model:              model,
 		ContextUsedPct:     data.ContextPct(),
 		ContextWindowSize:  data.ContextWindow.ContextWindowSize,
-		CompactWindow:      os.Getenv("CLAUDE_CODE_AUTO_COMPACT_WINDOW"),
+		CompactWindow:      data.CompactWindow(),
 		CompactPctOverride: os.Getenv("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"),
 		Exceeds200kTokens:  data.Exceeds200kTokens,
 		CacheMiss:          data.CacheMiss(),

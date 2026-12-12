@@ -598,7 +598,7 @@ func TestContextPct(t *testing.T) {
 			name: "no context window size",
 			input: `{"context_window":{"current_usage":{"cache_read_input_tokens":56000},` +
 				`"used_percentage":14}}`,
-			want: pct(14), // BUG: want nil, the share of an unknown window.
+			want: nil,
 		},
 		{
 			name:  "used_percentage of the full window",
@@ -608,7 +608,7 @@ func TestContextPct(t *testing.T) {
 		{
 			name:  "used_percentage of the auto-compact window",
 			input: payload(54439, "14"),
-			want:  pct(14), // BUG: want 5.5121, the share of the full window.
+			want:  pct(5.5121),
 		},
 	}
 
@@ -624,6 +624,64 @@ func TestContextPct(t *testing.T) {
 
 			if (got == nil) != (tt.want == nil) || (got != nil && math.Abs(*got-*tt.want) > 1e-9) {
 				t.Errorf("ContextPct() = %v, want %v", deref(got), deref(tt.want))
+			}
+		})
+	}
+}
+
+func TestCompactWindow(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name  string
+		input string
+		want  int
+	}{
+		{name: "no usage yet", input: `{"context_window":{"context_window_size":1000000}}`, want: 0},
+		{
+			name: "used_percentage of the full window",
+			input: `{"context_window":{"context_window_size":1000000,` +
+				`"current_usage":{"cache_read_input_tokens":160000},"used_percentage":16}}`,
+			want: 1000000,
+		},
+		{
+			name: "used_percentage of the auto-compact window",
+			input: `{"context_window":{"context_window_size":1000000,` +
+				`"current_usage":{"cache_read_input_tokens":340000},"used_percentage":85}}`,
+			want: 400000,
+		},
+		{
+			name: "rounded used_percentage caps at the full window",
+			input: `{"context_window":{"context_window_size":1000000,` +
+				`"current_usage":{"cache_read_input_tokens":164000},"used_percentage":16}}`,
+			want: 1000000,
+		},
+		{
+			name: "no context window size",
+			input: `{"context_window":{"current_usage":{"cache_read_input_tokens":160000},` +
+				`"used_percentage":16}}`,
+			want: 0,
+		},
+		{
+			name: "zero used_percentage",
+			input: `{"context_window":{"context_window_size":1000000,` +
+				`"current_usage":{"cache_read_input_tokens":4000},"used_percentage":0}}`,
+			want: 0,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			data, err := Parse([]byte(tt.input))
+			if err != nil {
+				t.Fatal(err)
+			}
+
+			got := data.CompactWindow()
+
+			if got != tt.want {
+				t.Errorf("CompactWindow() = %d, want %d", got, tt.want)
 			}
 		})
 	}

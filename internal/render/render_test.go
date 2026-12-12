@@ -520,7 +520,7 @@ func TestContextWarnPct(t *testing.T) {
 
 	tests := []struct {
 		name               string
-		compactWindow      string
+		compactWindow      int
 		contextWindowSize  int
 		compactPctOverride string
 		want               int
@@ -531,14 +531,14 @@ func TestContextWarnPct(t *testing.T) {
 			want:              80,
 		},
 		{
-			name:              "absolute compact window",
-			compactWindow:     "400000",
+			name:              "compact window",
+			compactWindow:     400000,
 			contextWindowSize: 1000000,
 			want:              32,
 		},
 		{
-			name:               "percentage override applies to absolute compact window",
-			compactWindow:      "400000",
+			name:               "percentage override applies to compact window",
+			compactWindow:      400000,
 			contextWindowSize:  1000000,
 			compactPctOverride: "75",
 			want:               28,
@@ -550,33 +550,26 @@ func TestContextWarnPct(t *testing.T) {
 			want:               70,
 		},
 		{
-			name:              "absolute compact window rounds",
-			compactWindow:     "333333",
+			name:              "compact window rounds",
+			compactWindow:     333333,
 			contextWindowSize: 1000000,
 			want:              26,
 		},
 		{
-			name:              "absolute compact window clamps high",
-			compactWindow:     "2000000",
+			name:              "compact window clamps high",
+			compactWindow:     2000000,
 			contextWindowSize: 1000000,
 			want:              80,
 		},
 		{
-			name:              "absolute compact window clamps low",
-			compactWindow:     "1",
+			name:              "compact window clamps low",
+			compactWindow:     1,
 			contextWindowSize: 1000000,
 			want:              1,
 		},
 		{
-			name:               "invalid absolute compact window uses full window",
-			compactWindow:      "not-a-number",
-			contextWindowSize:  1000000,
-			compactPctOverride: "75",
-			want:               70,
-		},
-		{
 			name:               "missing context window size uses full window",
-			compactWindow:      "400000",
+			compactWindow:      400000,
 			compactPctOverride: "75",
 			want:               70,
 		},
@@ -588,7 +581,7 @@ func TestContextWarnPct(t *testing.T) {
 
 			got := contextWarnPct(tt.compactWindow, tt.contextWindowSize, tt.compactPctOverride)
 			if got != tt.want {
-				t.Errorf("contextWarnPct(%q, %d, %q) = %d, want %d",
+				t.Errorf("contextWarnPct(%d, %d, %q) = %d, want %d",
 					tt.compactWindow,
 					tt.contextWindowSize,
 					tt.compactPctOverride,
