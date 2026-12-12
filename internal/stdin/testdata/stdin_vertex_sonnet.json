@@ -2,15 +2,15 @@
   "context_window": {
     "context_window_size": 1000000,
     "current_usage": {
-      "cache_creation_input_tokens": 1688,
-      "cache_read_input_tokens": 32160,
+      "cache_creation_input_tokens": 492,
+      "cache_read_input_tokens": 84607,
       "input_tokens": 2,
-      "output_tokens": 3
+      "output_tokens": 8
     },
-    "remaining_percentage": 97,
-    "total_input_tokens": 33850,
-    "total_output_tokens": 3,
-    "used_percentage": 3
+    "remaining_percentage": 79,
+    "total_input_tokens": 85101,
+    "total_output_tokens": 8,
+    "used_percentage": 21
   },
   "cost": {
     "total_api_duration_ms": 0,
@@ -21,7 +21,7 @@
   },
   "cwd": "/sanitized/project",
   "effort": {
-    "level": "high"
+    "level": "medium"
   },
   "exceeds_200k_tokens": false,
   "fast_mode": false,
@@ -32,30 +32,35 @@
   "output_style": {
     "name": "default"
   },
+  "pr": {
+    "number": 148,
+    "review_state": "draft",
+    "url": "https://sanitized.example.com/pull"
+  },
   "prompt_cache": {
-    "cache_write_tokens": 32160,
+    "cache_write_tokens": 84607,
     "caching_observed": true,
     "expected_rebuilds": 0,
-    "expires_at": 1791062490,
-    "hit_ratio": 0.49645401174168297,
+    "expires_at": 1797114234,
+    "hit_ratio": 0,
     "last_miss_at": null,
     "last_miss_cause": null,
     "miss_causes": {},
     "miss_recache_tokens": 0,
     "misses": 0,
-    "recache_tokens_if_cold": 32162,
-    "requests": 2,
+    "recache_tokens_if_cold": 84609,
+    "requests": 1,
     "ttl": "5m",
     "warm": true
   },
-  "prompt_id": "81c97775-aa9d-47c5-8b49-ad2204b471b1",
+  "prompt_id": "d17f083b-6fb5-4530-8c35-290dc4ee0523",
   "session_id": "sanitized-session-id",
   "session_name": "sanitized-session-name",
   "thinking": {
     "enabled": true
   },
   "transcript_path": "/sanitized/transcript.jsonl",
-  "version": "2.1.288",
+  "version": "2.1.337",
   "workspace": {
     "added_dirs": [],
     "current_dir": "/sanitized/project",
