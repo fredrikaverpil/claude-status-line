@@ -610,6 +610,11 @@ func TestContextPct(t *testing.T) {
 			input: payload(54439, "14"),
 			want:  pct(5.5121),
 		},
+		{
+			name:  "Claude Code 2.1.337 payload",
+			input: readTestdata(t, "stdin_pro_opus.json"),
+			want:  pct(16.4419),
+		},
 	}
 
 	for _, tt := range tests {
@@ -668,6 +673,11 @@ func TestCompactWindow(t *testing.T) {
 				`"current_usage":{"cache_read_input_tokens":4000},"used_percentage":0}}`,
 			want: 0,
 		},
+		{
+			name:  "Claude Code 2.1.337 payload",
+			input: readTestdata(t, "stdin_pro_opus.json"),
+			want:  401022,
+		},
 	}
 
 	for _, tt := range tests {
@@ -685,6 +695,16 @@ func TestCompactWindow(t *testing.T) {
 			}
 		})
 	}
+}
+
+// readTestdata returns the contents of a testdata file.
+func readTestdata(t *testing.T, name string) string {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("testdata", name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
 }
 
 // deref formats a nullable percentage for test failure messages.

@@ -20,10 +20,13 @@ type credentials struct {
 		RefreshToken string `json:"refreshToken"`
 		ExpiresAt    int64  `json:"expiresAt"`
 		// RefreshTokenExpiresAt is a Unix millisecond timestamp.
-		RefreshTokenExpiresAt int64    `json:"refreshTokenExpiresAt"`
-		Scopes                []string `json:"scopes"`
-		SubscriptionType      string   `json:"subscriptionType"`
-		RateLimitTier         string   `json:"rateLimitTier"`
+		RefreshTokenExpiresAt  int64    `json:"refreshTokenExpiresAt"`
+		Scopes                 []string `json:"scopes"`
+		SubscriptionType       string   `json:"subscriptionType"`
+		RateLimitTier          string   `json:"rateLimitTier"`
+		AccountUUID            string   `json:"accountUuid"`
+		OrganizationUUID       string   `json:"organizationUuid"`
+		SubscriptionTypeSource string   `json:"subscriptionTypeSource"`
 	} `json:"claudeAiOauth"`
 	// McpOAuth is present only when MCP servers with OAuth are configured.
 	// It is not subscription/provider/API specific. It may be absent in any testdata file.
@@ -42,6 +45,7 @@ type credentials struct {
 			AuthorizationServerURL string  `json:"authorizationServerUrl"`
 			OAuthMetadataFound     bool    `json:"oauthMetadataFound"`
 			ResourceMetadataURL    string  `json:"resourceMetadataUrl"`
+			TokenlessRejectedAt    *int64  `json:"tokenlessRejectedAt"`
 		} `json:"discoveryState"`
 	} `json:"mcpOAuth"`
 }
