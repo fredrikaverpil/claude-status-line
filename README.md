@@ -130,9 +130,9 @@ Key components:
   - **Smart** (green, 0–40%) — model performs at full capability
   - **Dumb** (yellow, 41–60%) — quality starts to degrade
   - **Danger** (orange, 61%+) — significant quality loss
-  - **Near compaction** (red) — at 80% of the auto-compact window, which takes
-    precedence over the other zones. With a ~400k auto-compact window on a 1M
-    context window, red starts at ~32%, before yellow and orange.
+  - **Near compaction** (red) — at the compaction warning (see below), which
+    takes precedence over the other zones. With a ~400k auto-compact window on a
+    1M context window, red starts at ~32%, before yellow and orange.
 - **Quota bars:** 5-char width using `█`/`░` (blue/magenta/red) for 5-hour and
   7-day quotas. Per-model sub-bars (sonnet, opus, cowork, oauth) appended to the
   7-day bar with `·` sub-separator. Extra usage shown as `$used/$limit` (hidden
@@ -141,15 +141,18 @@ Key components:
   session limit
   [burns faster than normal](https://xcancel.com/trq212/status/2037254607001559305#m).
 - **Compaction warning:** A yellow `⚠️` appears on the context bar when it
-  enters the red near-compaction zone: 80% of the auto-compact window by
-  default, e.g. 320k tokens (32% on the bar) for a ~400k auto-compact window on
-  a 1M context window. Claude Code auto-compacts later, at about 33k tokens
-  short of the auto-compact window (~367k of 400k), but claudeline warns earlier
-  so you have time to react. claudeline derives the auto-compact window from
-  Claude Code's `used_percentage`, so it follows the `autoCompactWindow` setting
-  (including `"auto"`) and `CLAUDE_CODE_AUTO_COMPACT_WINDOW`. If
-  `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is set, claudeline warns 5 percentage points
-  before that configured percentage of the auto-compact window.
+  enters the red near-compaction zone, so you have time to react before Claude
+  Code auto-compacts. Claude Code compacts about 33k tokens short of the
+  auto-compact window (~367k of 400k): the window less an output reserve of
+  20k tokens and a buffer of 13k. claudeline warns at 80% of the auto-compact
+  window, or 5% of it before compaction if that comes first, e.g. at 320k tokens
+  (32% on the bar) for a ~400k auto-compact window on a 1M context window.
+  claudeline derives the auto-compact window from Claude Code's
+  `used_percentage`, so it follows the `autoCompactWindow` setting (including
+  `"auto"`) and `CLAUDE_CODE_AUTO_COMPACT_WINDOW`. If
+  `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` is set, Claude Code compacts at that
+  percentage of the auto-compact window less the output reserve, and claudeline
+  warns 5% of the window before that.
 - **Extended context indicator:** A `🥵` appears on the context bar when
   `exceeds_200k_tokens` is true, signaling the session has entered extended
   context territory where model quality may degrade.

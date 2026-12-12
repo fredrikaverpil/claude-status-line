@@ -541,25 +541,19 @@ func TestContextWarnPct(t *testing.T) {
 			compactWindow:      400000,
 			contextWindowSize:  1000000,
 			compactPctOverride: "75",
-			want:               28,
+			want:               26,
 		},
 		{
 			name:               "percentage override applies to full window by default",
 			contextWindowSize:  1000000,
 			compactPctOverride: "75",
-			want:               70,
+			want:               68,
 		},
 		{
-			name:              "compact window rounds",
+			name:              "compact window truncates",
 			compactWindow:     333333,
 			contextWindowSize: 1000000,
 			want:              26,
-		},
-		{
-			name:              "compact window clamps high",
-			compactWindow:     2000000,
-			contextWindowSize: 1000000,
-			want:              80,
 		},
 		{
 			name:              "compact window clamps low",
@@ -568,30 +562,37 @@ func TestContextWarnPct(t *testing.T) {
 			want:              1,
 		},
 		{
-			name:               "missing context window size uses full window",
+			name:               "missing context window size warns at 80%",
 			compactWindow:      400000,
 			compactPctOverride: "75",
-			want:               70,
+			want:               80,
+		},
+		{
+			name:               "NaN percentage override is ignored",
+			compactWindow:      400000,
+			contextWindowSize:  1000000,
+			compactPctOverride: "NaN",
+			want:               32,
 		},
 		{
 			name:               "percentage override at 100 warns before compaction at 367k",
 			compactWindow:      400000,
 			contextWindowSize:  1000000,
 			compactPctOverride: "100",
-			want:               38, // BUG: want 34, as 380k is past compaction at 367k.
+			want:               34,
 		},
 		{
 			name:              "small compact window warns before compaction at 67k",
 			compactWindow:     100000,
 			contextWindowSize: 1000000,
-			want:              8, // BUG: want 6, as 80k is past compaction at 67k.
+			want:              6,
 		},
 		{
 			name:               "percentage override on small compact window warns before compaction at 40k",
 			compactWindow:      100000,
 			contextWindowSize:  1000000,
 			compactPctOverride: "50",
-			want:               5, // BUG: want 3, as 50k is past compaction at 40k.
+			want:               3,
 		},
 	}
 
