@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"math"
 	"strings"
 	"time"
 )
@@ -65,6 +66,36 @@ func Parse(input []byte) (Data, error) {
 	return data, nil
 }
 
+// ContextPct returns the share of the context window in use, in percent, or nil when unknown.
+func (d Data) ContextPct() *float64 {
+	cw := d.ContextWindow
+	if cw.CurrentUsage == nil || cw.ContextWindowSize <= 0 {
+		return nil
+	}
+	pct := float64(d.contextTokens()) / float64(cw.ContextWindowSize) * 100
+	return &pct
+}
+
+// CompactWindow returns the auto-compact window in tokens, at most the context window, or 0 when unknown.
+// Claude Code's used_percentage is relative to it, falling back to the full context window.
+func (d Data) CompactWindow() int {
+	cw := d.ContextWindow
+	tokens := d.contextTokens()
+	if cw.UsedPercentage == nil || *cw.UsedPercentage <= 0 || tokens <= 0 || cw.ContextWindowSize <= 0 {
+		return 0
+	}
+	return min(int(math.Round(float64(tokens) / *cw.UsedPercentage * 100)), cw.ContextWindowSize)
+}
+
+// contextTokens returns the input tokens of the latest request.
+func (d Data) contextTokens() int {
+	cu := d.ContextWindow.CurrentUsage
+	if cu == nil {
+		return 0
+	}
+	return cu.InputTokens + cu.CacheCreationInputTokens + cu.CacheReadInputTokens
+}
+
 // CacheMiss reports whether the latest request was a prompt cache miss, and logs its causes.
 func (d Data) CacheMiss() bool {
 	pc, cu := d.PromptCache, d.ContextWindow.CurrentUsage
@@ -82,7 +113,7 @@ func (d Data) CacheMiss() bool {
 		return false
 	}
 	// Claude Code's miss threshold, applied to the latest request's tokens alone.
-	total := cu.InputTokens + cu.CacheReadInputTokens + cu.CacheCreationInputTokens
+	total := d.contextTokens()
 	if float64(cu.CacheReadInputTokens) >= 0.95*float64(total) || total-cu.CacheReadInputTokens < 2000 {
 		return false
 	}

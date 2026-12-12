@@ -33,35 +33,54 @@ type usageResponse struct {
 	ExtraUsage          *extraUsage `json:"extra_usage"`
 
 	// Fields whose non-null shape has not been observed.
-	AmberCistern  *any `json:"amber_cistern"`
-	AmberGauge    *any `json:"amber_gauge"`
-	AmberLadder   *any `json:"amber_ladder"`
-	BrassThimble  *any `json:"brass_thimble"`
-	CedarEmber    *any `json:"cedar_ember"`
-	CinderCove    *any `json:"cinder_cove"`
-	CopperKite    *any `json:"copper_kite"`
-	HarborLantern *any `json:"harbor_lantern"`
-	JuniperTide   *any `json:"juniper_tide"`
-	NimbusQuill   *any `json:"nimbus_quill"`
-	Tangelo       *any `json:"tangelo"`
-	WattleEmber   *any `json:"wattle_ember"`
+	AmberCistern      *any `json:"amber_cistern"`
+	AmberCisternOffer *any `json:"amber_cistern_offer"`
+	AmberGauge        *any `json:"amber_gauge"`
+	AmberLadder       *any `json:"amber_ladder"`
+	BrassThimble      *any `json:"brass_thimble"`
+	CedarEmber        *any `json:"cedar_ember"`
+	CinderCove        *any `json:"cinder_cove"`
+	CopperKite        *any `json:"copper_kite"`
+	GraniteTeacup     *any `json:"granite_teacup"`
+	HarborLantern     *any `json:"harbor_lantern"`
+	Indicator         *any `json:"indicator"`
+	JuniperTide       *any `json:"juniper_tide"`
+	MapleSundial      *any `json:"maple_sundial"`
+	MessageLimit      *any `json:"message_limit"`
+	NimbusQuill       *any `json:"nimbus_quill"`
+	Pace              *any `json:"pace"`
+	PromoCredits      *any `json:"promo_credits"`
+	StarryWaterfall   *any `json:"starry_waterfall"`
+	Tangelo           *any `json:"tangelo"`
+	WattleEmber       *any `json:"wattle_ember"`
+
+	UsageCreditsSettingsPath *any `json:"usage_credits_settings_path"`
+	UsageScopes              *any `json:"usage_scopes"`
+	WeeklyScopedShares       *any `json:"weekly_scoped_shares"`
 
 	Limits []struct {
-		Group    string  `json:"group"`
-		IsActive bool    `json:"is_active"`
-		Kind     string  `json:"kind"`
-		Percent  float64 `json:"percent"`
-		ResetsAt *string `json:"resets_at"`
-		Scope    *string `json:"scope"`
-		Severity string  `json:"severity"`
+		Group          string   `json:"group"`
+		IsActive       bool     `json:"is_active"`
+		Kind           string   `json:"kind"`
+		Percent        float64  `json:"percent"`
+		PercentPrecise *float64 `json:"percent_precise"`
+		ResetsAt       *string  `json:"resets_at"`
+		Scope          *string  `json:"scope"`
+		Severity       string   `json:"severity"`
 	} `json:"limits"`
 	MemberDashboardAvailable bool `json:"member_dashboard_available"`
-	SevenDayBreakdown        *struct {
+	Meter                    *struct {
+		Critical float64 `json:"critical"`
+		ShowFrom float64 `json:"show_from"`
+		Warning  float64 `json:"warning"`
+	} `json:"meter"`
+	SevenDayBreakdown *struct {
 		AsOf string `json:"as_of"`
 		Rows []struct {
-			DisplayName string  `json:"display_name"`
-			Key         string  `json:"key"`
-			Percent     float64 `json:"percent"`
+			DisplayName    string  `json:"display_name"`
+			Key            string  `json:"key"`
+			Percent        float64 `json:"percent"`
+			PercentOfLimit float64 `json:"percent_of_limit"`
 		} `json:"rows"`
 		WindowStartedAt string `json:"window_started_at"`
 	} `json:"seven_day_breakdown"`
@@ -77,6 +96,7 @@ type usageResponse struct {
 		Limit             any     `json:"limit"`
 		Percent           float64 `json:"percent"`
 		Severity          string  `json:"severity"`
+		Spent             any     `json:"spent"`
 		Used              *struct {
 			AmountMinor int    `json:"amount_minor"`
 			Currency    string `json:"currency"`
@@ -86,12 +106,13 @@ type usageResponse struct {
 }
 
 type quotaLimit struct {
-	Utilization      float64  `json:"utilization"`
-	ResetsAt         *string  `json:"resets_at"`
-	LimitDollars     *float64 `json:"limit_dollars"`
-	LockedReason     *string  `json:"locked_reason"`
-	RemainingDollars *float64 `json:"remaining_dollars"`
-	UsedDollars      *float64 `json:"used_dollars"`
+	Utilization        float64  `json:"utilization"`
+	UtilizationPrecise *float64 `json:"utilization_precise"`
+	ResetsAt           *string  `json:"resets_at"`
+	LimitDollars       *float64 `json:"limit_dollars"`
+	LockedReason       *string  `json:"locked_reason"`
+	RemainingDollars   *float64 `json:"remaining_dollars"`
+	UsedDollars        *float64 `json:"used_dollars"`
 }
 
 type extraUsage struct {
@@ -101,6 +122,7 @@ type extraUsage struct {
 	UsedCredits  *float64 `json:"used_credits"`
 	Utilization  *float64 `json:"utilization"`
 
+	CreditsCanPay      string  `json:"credits_can_pay"`
 	CreditsEverEnabled bool    `json:"credits_ever_enabled"`
 	Daily              any     `json:"daily"`
 	DecimalPlaces      *int    `json:"decimal_places"`

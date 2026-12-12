@@ -1,0 +1,80 @@
+{
+  "context_window": {
+    "context_window_size": 1000000,
+    "current_usage": {
+      "cache_creation_input_tokens": 970,
+      "cache_read_input_tokens": 163447,
+      "input_tokens": 2,
+      "output_tokens": 795
+    },
+    "remaining_percentage": 59,
+    "total_input_tokens": 164419,
+    "total_output_tokens": 795,
+    "used_percentage": 41
+  },
+  "cost": {
+    "total_api_duration_ms": 0,
+    "total_cost_usd": 0,
+    "total_duration_ms": 0,
+    "total_lines_added": 0,
+    "total_lines_removed": 0
+  },
+  "cwd": "/sanitized/project",
+  "effort": {
+    "level": "high"
+  },
+  "exceeds_200k_tokens": false,
+  "fast_mode": false,
+  "model": {
+    "display_name": "Opus 5.5",
+    "id": "claude-opus-5-5"
+  },
+  "output_style": {
+    "name": "default"
+  },
+  "prompt_cache": {
+    "cache_write_tokens": 144194,
+    "caching_observed": true,
+    "expected_rebuilds": 0,
+    "expires_at": 1797110983,
+    "hit_ratio": 0.9823486861271304,
+    "last_miss_at": null,
+    "last_miss_cause": null,
+    "miss_causes": {},
+    "miss_recache_tokens": 0,
+    "misses": 0,
+    "recache_tokens_if_cold": 164419,
+    "requests": 83,
+    "ttl": "1h",
+    "warm": true
+  },
+  "prompt_id": "491c9bc9-b320-4e57-b36c-971a7f393559",
+  "rate_limits": {
+    "five_hour": {
+      "resets_at": 1797112200,
+      "used_percentage": 63
+    },
+    "seven_day": {
+      "resets_at": 1797462000,
+      "used_percentage": 14
+    }
+  },
+  "scratchpad_dir": "/sanitized/scratchpad",
+  "session_id": "sanitized-session-id",
+  "session_name": "sanitized-session-name",
+  "thinking": {
+    "enabled": true
+  },
+  "transcript_path": "/sanitized/transcript.jsonl",
+  "version": "2.1.337",
+  "workspace": {
+    "added_dirs": [],
+    "current_dir": "/sanitized/project",
+    "project_dir": "/sanitized/project",
+    "repo": {
+      "host": "github.com",
+      "name": "sanitized",
+      "owner": "sanitized"
+    }
+  }
+}

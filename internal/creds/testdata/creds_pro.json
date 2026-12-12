@@ -1,18 +1,36 @@
 {
   "claudeAiOauth": {
     "accessToken": "sanitized",
+    "accountUuid": "sanitized",
     "expiresAt": 0,
+    "organizationUuid": "sanitized",
     "rateLimitTier": "default_claude_ai",
     "refreshToken": "sanitized",
-    "refreshTokenExpiresAt": 1792902498127,
+    "refreshTokenExpiresAt": 1797803201374,
     "scopes": [
       "user:file_upload",
       "user:inference",
       "user:mcp_servers",
       "user:plugins",
+      "user:privacy_consents:write",
       "user:profile",
       "user:sessions:claude_code"
     ],
-    "subscriptionType": "pro"
+    "subscriptionType": "pro",
+    "subscriptionTypeSource": "sign_in"
+  },
+  "mcpOAuth": {
+    "server|sanitized_0": {
+      "accessToken": "sanitized",
+      "discoveryState": {
+        "authServerMetadataUrl": null,
+        "authorizationServerUrl": "https://sanitized.example.com/oauth",
+        "oauthMetadataFound": true,
+        "resourceMetadataUrl": "https://sanitized.example.com/.well-known",
+        "tokenlessRejectedAt": 1796670589651
+      },
+      "serverName": "sanitized",
+      "serverUrl": "https://sanitized.example.com"
+    }
   }
 }

@@ -37,7 +37,7 @@ type Params struct {
 	Model              string
 	ContextUsedPct     *float64 // nil when unavailable
 	ContextWindowSize  int      // context_window.context_window_size from stdin
-	CompactWindow      string   // raw CLAUDE_CODE_AUTO_COMPACT_WINDOW value
+	CompactWindow      int      // auto-compact window in tokens, 0 when unknown
 	CompactPctOverride string   // raw CLAUDE_AUTOCOMPACT_PCT_OVERRIDE value
 	Exceeds200kTokens  bool
 	Usage              *usage.Response
@@ -197,36 +197,46 @@ func Build(p Params) string {
 	return Reset + strings.ReplaceAll(out, " ", "\u00A0")
 }
 
-func contextWarnPct(compactWindow string, contextWindowSize int, compactPctOverride string) int {
-	pct := int(math.Round(
-		float64(compactWindowPct(compactWindow, contextWindowSize)) *
-			float64(warnPctOfCompactWindow(compactPctOverride)) / 100,
-	))
-	return max(1, pct)
-}
+// Claude Code compacts at the auto-compact window less an output reserve and a buffer.
+const (
+	compactOutputReserve = 20000
+	compactBuffer        = 13000
+)
 
-func compactWindowPct(compactWindow string, contextWindowSize int) int {
-	windowTokens, err := strconv.Atoi(compactWindow)
-	if err != nil || windowTokens <= 0 || contextWindowSize <= 0 {
-		return 100
-	}
-
-	pct := int(math.Round(float64(windowTokens) / float64(contextWindowSize) * 100))
-	if pct < 1 {
-		return 1
-	}
-	if pct > 100 {
-		return 100
-	}
-	return pct
-}
-
-func warnPctOfCompactWindow(compactPctOverride string) int {
-	pct, err := strconv.Atoi(compactPctOverride)
-	if err != nil || pct <= 0 || pct > 100 {
+// contextWarnPct returns the share of the context window at which to warn of auto-compaction:
+// 80% of the auto-compact window, or 5% of it before compaction if that comes first.
+func contextWarnPct(compactWindow, contextWindowSize int, compactPctOverride string) int {
+	if contextWindowSize <= 0 {
 		return 80
 	}
-	return max(1, pct-5)
+	window := contextWindowSize
+	if compactWindow > 0 {
+		window = compactWindow
+	}
+
+	warnTokens := compactThreshold(window, compactPctOverride) - window/20
+	if _, ok := compactPct(compactPctOverride); !ok {
+		warnTokens = min(warnTokens, window*80/100)
+	}
+	return max(1, warnTokens*100/contextWindowSize)
+}
+
+// compactThreshold returns the tokens at which Claude Code auto-compacts.
+func compactThreshold(window int, compactPctOverride string) int {
+	threshold := window - compactOutputReserve - compactBuffer
+	if pct, ok := compactPct(compactPctOverride); ok {
+		threshold = min(int(float64(window-compactOutputReserve)*pct/100), threshold)
+	}
+	return threshold
+}
+
+// compactPct returns CLAUDE_AUTOCOMPACT_PCT_OVERRIDE, or false when unset, not a number or out of range.
+func compactPct(compactPctOverride string) (float64, bool) {
+	pct, err := strconv.ParseFloat(compactPctOverride, 64)
+	if err != nil || math.IsNaN(pct) || pct <= 0 || pct > 100 {
+		return 0, false
+	}
+	return pct, true
 }
 
 // Bar renders a progress bar with ANSI colors.
