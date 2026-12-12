@@ -113,7 +113,7 @@ func (d Data) CacheMiss() bool {
 		return false
 	}
 	// Claude Code's miss threshold, applied to the latest request's tokens alone.
-	total := cu.InputTokens + cu.CacheReadInputTokens + cu.CacheCreationInputTokens
+	total := d.contextTokens()
 	if float64(cu.CacheReadInputTokens) >= 0.95*float64(total) || total-cu.CacheReadInputTokens < 2000 {
 		return false
 	}
