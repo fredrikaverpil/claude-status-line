@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "A minimal, opinionated and non-configurable, Claude Code status line",
-    "version": "0.27.0"
+    "version": "0.27.1"
   },
   "plugins": [
     {

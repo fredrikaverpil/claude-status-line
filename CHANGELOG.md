@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.27.1](https://github.com/fredrikaverpil/claudeline/compare/v0.27.0...v0.27.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **rumdl:** disable MD076 list item spacing ([#151](https://github.com/fredrikaverpil/claudeline/issues/151)) ([4bab1a6](https://github.com/fredrikaverpil/claudeline/commit/4bab1a6959a512fa2cf1848ff1a514141092ff5f))
+* show context usage as a share of the full window ([#145](https://github.com/fredrikaverpil/claudeline/issues/145)) ([3d5f2a6](https://github.com/fredrikaverpil/claudeline/commit/3d5f2a6fe8c6293b88cae8f6fd857fe66042ca55))
+
 ## [0.27.0](https://github.com/fredrikaverpil/claudeline/compare/v0.26.0...v0.27.0) (2026-10-08)
 
 
