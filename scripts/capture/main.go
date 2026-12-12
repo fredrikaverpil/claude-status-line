@@ -446,6 +446,7 @@ func sanitizeCredentials(m map[string]any) {
 			if server, ok := v.(map[string]any); ok {
 				setNestedString(server, "sanitized", "accessToken")
 				setNestedString(server, "sanitized", "refreshToken")
+				setNestedString(server, "sanitized", "clientId")
 				setNestedString(server, "https://sanitized.example.com", "issuer")
 				setNestedString(server, "sanitized", "serverName")
 				setNestedString(server, "https://sanitized.example.com", "serverUrl")

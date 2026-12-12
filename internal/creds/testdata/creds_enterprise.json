@@ -18,7 +18,7 @@
   "mcpOAuth": {
     "server|sanitized_0": {
       "accessToken": "sanitized",
-      "clientId": "https://claude.ai/oauth/claude-code-client-metadata",
+      "clientId": "sanitized",
       "discoveryState": {
         "authServerMetadataUrl": null,
         "authorizationServerUrl": "https://sanitized.example.com/oauth",
