@@ -615,6 +615,11 @@ func TestContextPct(t *testing.T) {
 			input: readTestdata(t, "stdin_pro_opus.json"),
 			want:  pct(16.4419),
 		},
+		{
+			name:  "Claude Code 2.1.337 payload against the auto-compact window",
+			input: readTestdata(t, "stdin_pro_sonnet.json"),
+			want:  pct(5.4746),
+		},
 	}
 
 	for _, tt := range tests {
@@ -677,6 +682,11 @@ func TestCompactWindow(t *testing.T) {
 			name:  "Claude Code 2.1.337 payload",
 			input: readTestdata(t, "stdin_pro_opus.json"),
 			want:  401022,
+		},
+		{
+			name:  "Claude Code 2.1.337 payload against the auto-compact window",
+			input: readTestdata(t, "stdin_pro_sonnet.json"),
+			want:  391043,
 		},
 	}
 
