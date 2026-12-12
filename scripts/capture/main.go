@@ -431,6 +431,8 @@ func sanitizeCredentials(m map[string]any) {
 	if oauth, ok := m["claudeAiOauth"].(map[string]any); ok {
 		setNestedString(oauth, "sanitized", "accessToken")
 		setNestedString(oauth, "sanitized", "refreshToken")
+		setNestedString(oauth, "sanitized", "accountUuid")
+		setNestedString(oauth, "sanitized", "organizationUuid")
 		if _, ok := oauth["expiresAt"]; ok {
 			oauth["expiresAt"] = 0
 		}
