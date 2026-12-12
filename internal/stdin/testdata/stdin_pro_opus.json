@@ -48,7 +48,7 @@
     "ttl": "1h",
     "warm": true
   },
-  "prompt_id": "491c9bc9-b320-4e57-b36c-971a7f393559",
+  "prompt_id": "sanitized-prompt-id",
   "rate_limits": {
     "five_hour": {
       "resets_at": 1797112200,

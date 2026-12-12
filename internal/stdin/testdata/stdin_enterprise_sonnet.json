@@ -2,15 +2,15 @@
   "context_window": {
     "context_window_size": 1000000,
     "current_usage": {
-      "cache_creation_input_tokens": 389,
-      "cache_read_input_tokens": 145539,
-      "input_tokens": 2,
-      "output_tokens": 53
+      "cache_creation_input_tokens": 92,
+      "cache_read_input_tokens": 51682,
+      "input_tokens": 4,
+      "output_tokens": 69
     },
-    "remaining_percentage": 85,
-    "total_input_tokens": 145930,
-    "total_output_tokens": 53,
-    "used_percentage": 15
+    "remaining_percentage": 87,
+    "total_input_tokens": 51778,
+    "total_output_tokens": 69,
+    "used_percentage": 13
   },
   "cost": {
     "total_api_duration_ms": 0,
@@ -21,7 +21,7 @@
   },
   "cwd": "/sanitized/project",
   "effort": {
-    "level": "high"
+    "level": "medium"
   },
   "exceeds_200k_tokens": false,
   "fast_mode": false,
@@ -32,44 +32,36 @@
   "output_style": {
     "name": "default"
   },
-  "pr": {
-    "number": 131,
-    "review_state": "draft",
-    "url": "https://sanitized.example.com/pull"
-  },
   "prompt_cache": {
-    "cache_write_tokens": 442537,
+    "cache_write_tokens": 83222,
     "caching_observed": true,
     "expected_rebuilds": 0,
-    "expires_at": 1791067085,
-    "hit_ratio": 0.7460068124230589,
-    "last_miss_at": 1791063473,
+    "expires_at": 1797117057,
+    "hit_ratio": 0.4630287937341531,
+    "last_miss_at": 1797113419,
     "last_miss_cause": {
       "causes": [
-        "model_changed",
-        "messages_rewritten"
+        "model_changed"
       ]
     },
     "miss_causes": {
-      "messages_rewritten": 1,
       "model_changed": 1
     },
-    "miss_recache_tokens": 276017,
-    "misses": 2,
-    "recache_tokens_if_cold": 145541,
-    "requests": 11,
+    "miss_recache_tokens": 51740,
+    "misses": 1,
+    "recache_tokens_if_cold": 51778,
+    "requests": 3,
     "ttl": "1h",
     "warm": true
   },
-  "prompt_id": "d680efb8-6bd6-4cbe-9a42-4a7a1b4edf56",
+  "prompt_id": "sanitized-prompt-id",
   "scratchpad_dir": "/sanitized/scratchpad",
   "session_id": "sanitized-session-id",
-  "session_name": "sanitized-session-name",
   "thinking": {
     "enabled": true
   },
   "transcript_path": "/sanitized/transcript.jsonl",
-  "version": "2.1.288",
+  "version": "2.1.337",
   "workspace": {
     "added_dirs": [],
     "current_dir": "/sanitized/project",

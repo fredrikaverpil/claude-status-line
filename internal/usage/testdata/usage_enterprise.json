@@ -1,5 +1,6 @@
 {
   "amber_cistern": null,
+  "amber_cistern_offer": null,
   "amber_gauge": null,
   "amber_ladder": null,
   "brass_thimble": null,
@@ -7,6 +8,7 @@
   "cinder_cove": null,
   "copper_kite": null,
   "extra_usage": {
+    "credits_can_pay": "unknown",
     "credits_ever_enabled": true,
     "currency": "USD",
     "daily": null,
@@ -15,19 +17,30 @@
     "is_enabled": true,
     "monthly_limit": 60000,
     "spend_limit_reached": false,
-    "used_credits": 719,
+    "used_credits": 32116,
     "user_disabled": false,
-    "utilization": 1.1983333333333335,
+    "utilization": 53.526666666666664,
     "weekly": null
   },
   "five_hour": null,
+  "granite_teacup": null,
   "harbor_lantern": null,
   "iguana_necktie": null,
+  "indicator": null,
   "juniper_tide": null,
   "limits": [],
+  "maple_sundial": null,
   "member_dashboard_available": true,
+  "message_limit": null,
+  "meter": {
+    "critical": 90,
+    "show_from": 70,
+    "warning": 75
+  },
   "nimbus_quill": null,
   "omelette_promotional": null,
+  "pace": null,
+  "promo_credits": null,
   "seven_day": null,
   "seven_day_breakdown": null,
   "seven_day_cowork": null,
@@ -55,14 +68,25 @@
       "currency": "USD",
       "exponent": 2
     },
-    "percent": 1,
+    "percent": 54,
     "severity": "normal",
+    "spent": {
+      "credits": {
+        "amount_minor": 32116,
+        "exponent": 2
+      },
+      "money": null
+    },
     "used": {
-      "amount_minor": 719,
+      "amount_minor": 32116,
       "currency": "USD",
       "exponent": 2
     }
   },
+  "starry_waterfall": null,
   "tangelo": null,
-  "wattle_ember": null
+  "usage_credits_settings_path": null,
+  "usage_scopes": null,
+  "wattle_ember": null,
+  "weekly_scoped_shares": null
 }

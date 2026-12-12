@@ -2,15 +2,15 @@
   "context_window": {
     "context_window_size": 1000000,
     "current_usage": {
-      "cache_creation_input_tokens": 645,
-      "cache_read_input_tokens": 61989,
+      "cache_creation_input_tokens": 447,
+      "cache_read_input_tokens": 54297,
       "input_tokens": 2,
-      "output_tokens": 44
+      "output_tokens": 4
     },
-    "remaining_percentage": 94,
-    "total_input_tokens": 62636,
-    "total_output_tokens": 44,
-    "used_percentage": 6
+    "remaining_percentage": 86,
+    "total_input_tokens": 54746,
+    "total_output_tokens": 4,
+    "used_percentage": 14
   },
   "cost": {
     "total_api_duration_ms": 0,
@@ -21,7 +21,7 @@
   },
   "cwd": "/sanitized/project",
   "effort": {
-    "level": "high"
+    "level": "medium"
   },
   "exceeds_200k_tokens": false,
   "fast_mode": false,
@@ -32,36 +32,31 @@
   "output_style": {
     "name": "default"
   },
-  "pr": {
-    "number": 128,
-    "review_state": "draft",
-    "url": "https://sanitized.example.com/pull"
-  },
   "prompt_cache": {
-    "cache_write_tokens": 37842,
+    "cache_write_tokens": 54297,
     "caching_observed": true,
     "expected_rebuilds": 0,
-    "expires_at": 1790862539,
-    "hit_ratio": 0.9531753636537855,
+    "expires_at": 1797116667,
+    "hit_ratio": 0.774467908386802,
     "last_miss_at": null,
     "last_miss_cause": null,
     "miss_causes": {},
     "miss_recache_tokens": 0,
     "misses": 0,
-    "recache_tokens_if_cold": 61991,
-    "requests": 15,
+    "recache_tokens_if_cold": 54299,
+    "requests": 5,
     "ttl": "1h",
     "warm": true
   },
-  "prompt_id": "03c79e19-3479-435d-85fc-5d4f4d653f25",
+  "prompt_id": "sanitized-prompt-id",
   "rate_limits": {
     "five_hour": {
-      "resets_at": 1790867400,
-      "used_percentage": 23
+      "resets_at": 1797130200,
+      "used_percentage": 7
     },
     "seven_day": {
-      "resets_at": 1791414000,
-      "used_percentage": 5
+      "resets_at": 1797462000,
+      "used_percentage": 20
     }
   },
   "scratchpad_dir": "/sanitized/scratchpad",
@@ -71,7 +66,7 @@
     "enabled": true
   },
   "transcript_path": "/sanitized/transcript.jsonl",
-  "version": "2.1.288",
+  "version": "2.1.337",
   "workspace": {
     "added_dirs": [],
     "current_dir": "/sanitized/project",

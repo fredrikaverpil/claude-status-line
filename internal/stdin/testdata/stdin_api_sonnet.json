@@ -2,15 +2,15 @@
   "context_window": {
     "context_window_size": 1000000,
     "current_usage": {
-      "cache_creation_input_tokens": 584,
-      "cache_read_input_tokens": 105402,
+      "cache_creation_input_tokens": 1075,
+      "cache_read_input_tokens": 81463,
       "input_tokens": 2,
-      "output_tokens": 2
+      "output_tokens": 446
     },
-    "remaining_percentage": 89,
-    "total_input_tokens": 105988,
-    "total_output_tokens": 2,
-    "used_percentage": 11
+    "remaining_percentage": 92,
+    "total_input_tokens": 82540,
+    "total_output_tokens": 446,
+    "used_percentage": 8
   },
   "cost": {
     "total_api_duration_ms": 0,
@@ -21,7 +21,7 @@
   },
   "cwd": "/sanitized/project",
   "effort": {
-    "level": "high"
+    "level": "medium"
   },
   "exceeds_200k_tokens": false,
   "fast_mode": false,
@@ -32,30 +32,35 @@
   "output_style": {
     "name": "default"
   },
+  "pr": {
+    "number": 148,
+    "review_state": "draft",
+    "url": "https://sanitized.example.com/pull"
+  },
   "prompt_cache": {
-    "cache_write_tokens": 177130,
+    "cache_write_tokens": 65439,
     "caching_observed": true,
     "expected_rebuilds": 0,
-    "expires_at": 1791063137,
-    "hit_ratio": 0.4816644232457424,
-    "last_miss_at": 1791062836,
+    "expires_at": 1797114107,
+    "hit_ratio": 0.8376104427136962,
+    "last_miss_at": null,
     "last_miss_cause": null,
     "miss_causes": {},
-    "miss_recache_tokens": 81894,
-    "misses": 1,
-    "recache_tokens_if_cold": 105404,
-    "requests": 3,
+    "miss_recache_tokens": 0,
+    "misses": 0,
+    "recache_tokens_if_cold": 82540,
+    "requests": 5,
     "ttl": "5m",
     "warm": true
   },
-  "prompt_id": "59341255-30c1-4ab1-841c-e24564445a42",
+  "prompt_id": "sanitized-prompt-id",
   "session_id": "sanitized-session-id",
   "session_name": "sanitized-session-name",
   "thinking": {
     "enabled": true
   },
   "transcript_path": "/sanitized/transcript.jsonl",
-  "version": "2.1.288",
+  "version": "2.1.337",
   "workspace": {
     "added_dirs": [],
     "current_dir": "/sanitized/project",

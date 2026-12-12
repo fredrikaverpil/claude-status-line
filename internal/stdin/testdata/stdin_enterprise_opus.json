@@ -2,15 +2,15 @@
   "context_window": {
     "context_window_size": 1000000,
     "current_usage": {
-      "cache_creation_input_tokens": 662,
-      "cache_read_input_tokens": 158592,
+      "cache_creation_input_tokens": 31390,
+      "cache_read_input_tokens": 20087,
       "input_tokens": 2,
-      "output_tokens": 3
+      "output_tokens": 80
     },
-    "remaining_percentage": 84,
-    "total_input_tokens": 159256,
-    "total_output_tokens": 3,
-    "used_percentage": 16
+    "remaining_percentage": 87,
+    "total_input_tokens": 51479,
+    "total_output_tokens": 80,
+    "used_percentage": 13
   },
   "cost": {
     "total_api_duration_ms": 0,
@@ -21,7 +21,7 @@
   },
   "cwd": "/sanitized/project",
   "effort": {
-    "level": "high"
+    "level": "medium"
   },
   "exceeds_200k_tokens": false,
   "fast_mode": false,
@@ -33,35 +33,34 @@
     "name": "default"
   },
   "pr": {
-    "number": 131,
+    "number": 147,
     "review_state": "draft",
     "url": "https://sanitized.example.com/pull"
   },
   "prompt_cache": {
-    "cache_write_tokens": 290768,
+    "cache_write_tokens": 31390,
     "caching_observed": true,
     "expected_rebuilds": 0,
-    "expires_at": 1791066999,
-    "hit_ratio": 0.3911499458728294,
-    "last_miss_at": 1791063398,
+    "expires_at": 1797116987,
+    "hit_ratio": 0.3901979447930224,
+    "last_miss_at": null,
     "last_miss_cause": null,
     "miss_causes": {},
-    "miss_recache_tokens": 130938,
-    "misses": 1,
-    "recache_tokens_if_cold": 158594,
-    "requests": 3,
+    "miss_recache_tokens": 0,
+    "misses": 0,
+    "recache_tokens_if_cold": 51479,
+    "requests": 1,
     "ttl": "1h",
     "warm": true
   },
-  "prompt_id": "0eac252d-d915-4800-8870-7f9311dc3650",
+  "prompt_id": "sanitized-prompt-id",
   "scratchpad_dir": "/sanitized/scratchpad",
   "session_id": "sanitized-session-id",
-  "session_name": "sanitized-session-name",
   "thinking": {
     "enabled": true
   },
   "transcript_path": "/sanitized/transcript.jsonl",
-  "version": "2.1.288",
+  "version": "2.1.337",
   "workspace": {
     "added_dirs": [],
     "current_dir": "/sanitized/project",

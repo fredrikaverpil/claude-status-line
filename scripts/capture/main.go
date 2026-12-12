@@ -242,6 +242,7 @@ func sanitizePayload(m map[string]any) {
 	// Identity.
 	setNestedString(m, "sanitized-session-id", "session_id")
 	setNestedString(m, "sanitized-session-name", "session_name")
+	setNestedString(m, "sanitized-prompt-id", "prompt_id")
 
 	// Paths.
 	setNestedString(m, "/sanitized/transcript.jsonl", "transcript_path")
@@ -446,6 +447,7 @@ func sanitizeCredentials(m map[string]any) {
 			if server, ok := v.(map[string]any); ok {
 				setNestedString(server, "sanitized", "accessToken")
 				setNestedString(server, "sanitized", "refreshToken")
+				setNestedString(server, "sanitized", "clientId")
 				setNestedString(server, "https://sanitized.example.com", "issuer")
 				setNestedString(server, "sanitized", "serverName")
 				setNestedString(server, "https://sanitized.example.com", "serverUrl")
