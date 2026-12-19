@@ -39,7 +39,7 @@ jobs:
             echo "release-type=simple" >> $GITHUB_OUTPUT
           fi
           exit 0
-      - uses: googleapis/release-please-action@v5.0.0
+      - uses: googleapis/release-please-action@v5.0.3
         id: release
         with:
           token: ${{ secrets.RELEASE_PLEASE || github.token }}
@@ -58,9 +58,9 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: jdx/mise-action@v5.2.10
+      - uses: jdx/mise-action@v5.6.2
         with:
-          version: 2026.11.10
+          version: 2026.12.10
       - run: goreleaser release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
